@@ -18,7 +18,7 @@ pub fn main(init: std.process.Init) !void {
     );
     // 2012 lines = 2012 ints;
     // 3 bytes for int, 1 bytes for line ending
-    var nums_data: [8048]u8 = undefined;
+    var nums_data: [8043]u8 = undefined;
     const bytes_read = try file.readPositionalAll(
         io,
         &nums_data,
@@ -58,14 +58,38 @@ pub fn main(init: std.process.Init) !void {
         const value = entry.value_ptr.*;
 
         if (value > three_most_frequent[0][1]) {
+            const old_1st_num = three_most_frequent[0][0];
+            const old_1st_times  = three_most_frequent[0][1];
+
+            const old_2nd_num = three_most_frequent[1][0];
+            const old_2nd_times = three_most_frequent[1][1];
+
+            // est new 1st place
             three_most_frequent[0][0] = key;
             three_most_frequent[0][1] = value;
+
+            // new second is old first
+            three_most_frequent[1][0] = old_1st_num;
+            three_most_frequent[1][1] = old_1st_times;
+
+            // new third is old second
+            three_most_frequent[2][0] = old_2nd_num;
+            three_most_frequent[2][1] = old_2nd_times;
         }
         else if (value > three_most_frequent[1][1]) {
+            const old_2nd_num = three_most_frequent[1][0];
+            const old_2nd_times = three_most_frequent[1][1];
+
+            // est new second
             three_most_frequent[1][0] = key;
             three_most_frequent[1][1] = value;
+
+            // new third is old second
+            three_most_frequent[2][0] = old_2nd_num;
+            three_most_frequent[2][1] = old_2nd_times;
         }
         else if (value > three_most_frequent[2][1]) {
+            // est new third
             three_most_frequent[2][0] = key;
             three_most_frequent[2][1] = value;
         }
