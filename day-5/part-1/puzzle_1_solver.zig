@@ -104,7 +104,8 @@ const Button = union(enum) {
             if (input[0] != '/' or !isDigits(input[1..])) {
                 return error.InvalidDivButtonTxt;
             }
-            if (input[1] == '0') return error.WouldProduceDivByZeroButton;
+            const divisor = std.fmt.parseUnsigned(u64, input[1..], 10);
+            if (divisor == 0) return error.WouldProduceDivByZeroButton;
             return .{
                 .div_num = .{
                     .n = try std.fmt.allocPrint(allocator, "{s}", .{input[idx + 1 ..]}),
@@ -125,8 +126,8 @@ const Button = union(enum) {
             }
             return .{
                 .replace = .{
-                    .a = try std.fmt.allocPrint(allocator, "{c}", .{input[idx - 1]}),
-                    .b = try std.fmt.allocPrint(allocator, "{c}", .{input[idx + 2]}),
+                    .a = try std.fmt.allocPrint(allocator, "{s}", .{input[0..idx]}),
+                    .b = try std.fmt.allocPrint(allocator, "{c}", .{input[idx + 2 ..]}),
                 },
             };
         }
