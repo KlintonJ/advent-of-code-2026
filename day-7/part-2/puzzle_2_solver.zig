@@ -524,5 +524,3 @@ fn getOrInsertLocation(
 
     return new_idx;
 }
-
-
